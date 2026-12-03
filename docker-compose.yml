@@ -24,7 +24,9 @@ services:
     container_name: discord-bot
     restart: unless-stopped  # <- reinicia sozinho na VPS (reboot / crash)
     env_file:
-      - .env
+      # required: false => CI/preview nao falham quando .env ainda nao existe
+      - path: .env
+        required: false
     environment:
       - TZ=America/Sao_Paulo
       # DATABASE_URL aponta p/ o servico 'db' interno
